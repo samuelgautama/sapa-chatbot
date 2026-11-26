@@ -342,6 +342,7 @@ _QUESTION_CALC_WORDS = (
 )
 _NON_BPU_CONTEXT = re.compile(
     r"\b(?:penerima\s+upah|pemberi\s+kerja|perusahaan|pekerja\s+formal|klaim|santunan|"
+    r"jkp|jp|pensiun|manfaat|beasiswa|phk|resign|dokumen|syarat|"
     r"kpr|mlt|cicil|cicilan|angsur|angsuran|tenor|plafon|pinjaman|kredit|pump|prp|fppp|rumah|perumahan)\b"
 )
 _BPU_MENTION = re.compile(r"\bbpu\b|bukan\s+penerima\s+upah")
@@ -389,7 +390,10 @@ def detect_calculation_request(question: str, *, has_income_context: bool = Fals
         for msg in history[-4:]:  # 4 pesan terakhir
             if msg.get("role") == "user":
                 content = msg.get("content", "").lower()
-                if any(w in content for w in ["berapa iuran", "hitung", "simulasi", "program", "jkk", "jkm", "jht"]):
+                # Hanya True jika salah satu dari 4 pesan user terakhir memuat:
+                # "berapa iuran", "hitung", "simulasi", atau pola "N program" (_PROGRAM_COUNT)
+                # JANGAN lagi True hanya karena kata "program", "jkk", "jkm", atau "jht" saja
+                if any(w in content for w in ["berapa iuran", "hitung", "simulasi"]) or _PROGRAM_COUNT.search(content):
                     has_calc_in_history = True
                     break
 
@@ -399,8 +403,8 @@ def detect_calculation_request(question: str, *, has_income_context: bool = Fals
     if has_sector and has_money and has_calc_word:
         return True
 
-    # C3-1c: "Ada diskon?" dengan konteks penghasilan + simulasi sebelumnya
-    if has_discount_question and (has_income_context or has_calc_in_history):
+    # C3-1c: "Ada diskon?" dengan konteks penghasilan + simulasi sebelumnya, ATAU nominal + pertanyaan diskon langsung
+    if has_discount_question and (has_income_context or has_calc_in_history or has_money):
         return True
 
     # C3-1b: "Hitung iuran" dengan konteks penghasilan

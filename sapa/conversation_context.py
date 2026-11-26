@@ -31,6 +31,9 @@ from typing import Any, Iterable, Optional
 
 from sapa.calculator import detect_sector, extract_base_income, extract_programs
 
+# Pola untuk mendeteksi "N program" dalam pesan (digunakan untuk filter inheritance program)
+_PROGRAM_COUNT = re.compile(r"\b(?:2|3|dua|tiga)\s*(?:program|jaminan)\b")
+
 
 # Slot hanya diwarisi dari N pesan user terakhir. Tanpa batas, penghasilan calon peserta
 # pertama masih terpakai puluhan pesan kemudian untuk calon peserta lain.
@@ -161,8 +164,24 @@ def build_conversation_context(
     for message in reversed(messages):
         if base_income is None:
             base_income = _income_slot(message)
+        
+        # Program hanya diwarisi dari pesan user yang MEMUAT salah satu:
+        # "iuran", "hitung", "simulasi", atau pola "N program"
+        # Abaikan program dari pesan klaim/manfaat/dokumen/syarat/cara
         if not programs:
-            programs = extract_programs(message) or ()
+            # Cek apakah pesan ini adalah permintaan kalkulasi
+            msg_lower = message.lower()
+            is_calc_message = any(w in msg_lower for w in ["iuran", "hitung", "simulasi"]) or _PROGRAM_COUNT.search(msg_lower)
+            
+            # Abaikan program dari pesan klaim/manfaat/dokumen/syarat/cara
+            # Kata kunci non-kalkulasi: klaim, manfaat, syarat, dokumen, jkp, jp, pensiun, beasiswa
+            non_calc_keywords = ["klaim", "manfaat", "syarat", "dokumen", "jkp", "jp", "pensiun", "beasiswa", "phk", "resign", "santunan"]
+            is_non_calc_message = any(k in msg_lower for k in non_calc_keywords)
+            
+            has_programs = extract_programs(message)
+            if (is_calc_message or has_programs) and not is_non_calc_message:
+                programs = extract_programs(message) or ()
+        
         if sector is None:
             sector = detect_sector(message)
         # Hentikan iterasi jika semua slot sudah terisi
