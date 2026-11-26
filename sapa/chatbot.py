@@ -338,6 +338,23 @@ Status klaim yang sudah diajukan dapat dipantau lewat menu Tracking Klaim di JMO
 *Catatan:* untuk BPU, berhenti bekerja/usaha memiliki masa tunggu 1 bulan."""
 
 
+# L-19b: Jawaban tetap untuk pertanyaan presis "cara klaim JHT lewat Lapak Asik"
+CARA_KLAIM_JHT_LAPAK_ASIK_ANSWER = """### Cara Klaim JHT lewat Lapak Asik
+
+Lapak Asik (Layanan Tanpa Kontak Fisik) adalah portal resmi BPJS Ketenagakerjaan untuk klaim JHT di https://lapakasik.bpjsketenagakerjaan.go.id. Pilihan layanan: Lapak Asik Online (verifikasi lewat video call dengan petugas, tanpa datang ke kantor cabang) dan Lapak Asik Onsite (verifikasi tatap muka di kantor cabang sesuai jadwal janji temu).
+
+**Langkah:**
+1. Pastikan sebab klaim termasuk yang dilayani (mengundurkan diri, PHK, usia pensiun 56 tahun, dan sebab lain sesuai kategori).
+2. Buka portal Lapak Asik, isi data pengajuan sesuai data sebenarnya.
+3. Unggah seluruh dokumen persyaratan sesuai sebab klaim.
+4. Periksa konfirmasi data input pengajuan, lalu klik SIMPAN.
+5. Pilih kanal layanan: wawancara online (video call) atau kantor cabang terdekat untuk onsite.
+6. Terima jadwal layanan melalui email terdaftar.
+7. Ikuti wawancara video call atau hadir di kantor cabang tepat pada jadwal.
+8. Isi e-survey kepuasan layanan setelah verifikasi selesai."""
+
+
+
 def _is_cara_daftar_bpu_exact(question: str) -> bool:
     """Deteksi apakah pertanyaan PERSIS salah satu variasi 'cara daftar BPU'.
     
@@ -443,6 +460,40 @@ def _is_cara_klaim_jht_umum_exact(question: str) -> bool:
     }
     
     return text in exact_triggers
+
+
+def _is_cara_klaim_jht_lapak_asik_exact(question: str) -> bool:
+    """Deteksi apakah pertanyaan PERSIS salah satu variasi 'cara klaim JHT lewat Lapak Asik'.
+    
+    Harus setelah: huruf kecil, hapus tanda baca, hapus spasi ganda.
+    TIDAK boleh menangkap "apa itu lapak asik", kalimat majemuk, atau pemicu L-13/L-16/L-18.
+    """
+    import re
+    
+    # Normalisasi: huruf kecil, hapus tanda baca, hapus spasi ganda
+    text = question.lower().strip()
+    # Hapus semua tanda baca
+    text = re.sub(r'[^\w\s]', '', text)
+    # Hapus spasi ganda
+    text = re.sub(r'\s+', ' ', text).strip()
+    
+    # Daftar pertanyaan presis yang memicu jawaban tetap L-19b
+    exact_triggers = {
+        "cara klaim jht lewat lapak asik",
+        "cara klaim jht di lapak asik",
+        "cara klaim jht via lapak asik",
+        "klaim jht lewat lapak asik",
+        "langkah klaim jht lewat lapak asik",
+        "bagaimana cara klaim jht lewat lapak asik",
+        "cara pakai lapak asik",
+        "cara klaim lewat lapak asik",
+        # Variasi dengan "bagaimana" dan "via"
+        "bagaimana cara klaim jht via lapak asik",
+        "bagaimana cara klaim jht di lapak asik",
+    }
+    
+    return text in exact_triggers
+
 
 
 def detect_small_talk(question):
@@ -1452,6 +1503,13 @@ def _prepare_ask(question, retriever, history=None) -> _AskPlan:
     # L-18: Jawaban tetap untuk pertanyaan presis "cara klaim JHT" umum
     if _is_cara_klaim_jht_umum_exact(question):
         ans = CARA_KLAIM_JHT_UMUM_ANSWER
+        if pii_warning:
+            ans = pii_warning + ans
+        return _AskPlan(sources=[], static_answer=ans)
+
+    # L-19b: Jawaban tetap untuk pertanyaan presis "cara klaim JHT lewat Lapak Asik"
+    if _is_cara_klaim_jht_lapak_asik_exact(question):
+        ans = CARA_KLAIM_JHT_LAPAK_ASIK_ANSWER
         if pii_warning:
             ans = pii_warning + ans
         return _AskPlan(sources=[], static_answer=ans)
