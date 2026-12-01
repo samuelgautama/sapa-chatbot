@@ -33,7 +33,7 @@ SUPPORTED_PROGRAMS = ("JKK", "JKM", "JHT")
 # `from calculator import PROMO_PERIODS` lama tetap berfungsi).
 from sapa.promo_config import PROMO_PERIODS, today_jakarta
 
-TRANSPORT_KEYWORDS = ("ojek online", "ojol", "kurir", "sopir angkutan", "transportasi")
+TRANSPORT_KEYWORDS = ("ojek", "ojol", "kurir", "angkot", "supir", "sopir", "grab", "gojek", "taksi online", "transportasi")
 NON_TRANSPORT_KEYWORDS = ("pedagang", "petani", "nelayan", "umkm", "usaha kecil", "usaha mandiri")
 
 
