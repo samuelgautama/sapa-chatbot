@@ -53,6 +53,7 @@ from sapa.calculator import (
     extract_programs,
     format_rupiah,
     promo_status,
+    PROMO_PERIODS,
     MIN_INCOME,
 )
 from sapa.promo_config import maintenance_warnings, promo_timeline, today_jakarta
@@ -1355,13 +1356,18 @@ def _try_deterministic_calculation(
         three_programs = calculate_bpu_contribution(
             base_income, ("JKK", "JKM", "JHT"), discount_jkk_jkm=discount
         )
+        # L-21: Cek apakah promo aktif dan sektor tidak diketahui untuk catatan promo
+        current_date = today_jakarta()
+        promo_active = any(start <= current_date <= end for start, end in PROMO_PERIODS.values())
+        sector_unknown = (context.sector is None) and not discount_requested
+        
         response = (
             "## Simulasi Iuran BPU\n\n"
             f"Dasar penghasilan: **{format_rupiah(two_programs.base_income)}**\n\n"
             "**2 program — JKK + JKM**\n\n"
-            + build_calculation_response(two_programs)
+            + build_calculation_response(two_programs, show_header=False, sector_unknown=sector_unknown, promo_active=promo_active)
             + "\n\n**3 program — JKK + JKM + JHT**\n\n"
-            + build_calculation_response(three_programs)
+            + build_calculation_response(three_programs, show_header=False, sector_unknown=sector_unknown, promo_active=promo_active)
             + discount_note
             + inherited_note
         )
@@ -1370,7 +1376,12 @@ def _try_deterministic_calculation(
     result = calculate_bpu_contribution(
         base_income, programs, discount_jkk_jkm=discount
     )
-    return build_calculation_response(result) + discount_note + inherited_note
+    # L-21: Cek apakah promo aktif dan sektor tidak diketahui untuk catatan promo
+    current_date = today_jakarta()
+    promo_active = any(start <= current_date <= end for start, end in PROMO_PERIODS.values())
+    sector_unknown = (context.sector is None) and not discount_requested
+    
+    return build_calculation_response(result, sector_unknown=sector_unknown, promo_active=promo_active) + discount_note + inherited_note
 
 
 _PROMO_WORDS = ("promo", "diskon", "potongan", "50%")

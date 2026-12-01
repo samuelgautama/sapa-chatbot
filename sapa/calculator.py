@@ -434,13 +434,19 @@ def build_calculation_response(
     result: ContributionResult,
     *,
     include_both_2_and_3_program_options: bool = False,
+    show_header: bool = True,
+    sector_unknown: bool = False,
+    promo_active: bool = False,
 ) -> str:
     """Bangun jawaban numerik deterministik yang siap ditampilkan ke user."""
-    lines = [
-        "### Simulasi Iuran BPU",
-        f"Dasar penghasilan: **{format_rupiah(result.base_income)}/bulan**",
-        "",
-    ]
+    lines = []
+    
+    if show_header:
+        lines.extend([
+            "### Simulasi Iuran BPU",
+            f"Dasar penghasilan: **{format_rupiah(result.base_income)}/bulan**",
+            "",
+        ])
 
     if "JKK" in result.programs:
         if result.discount_jkk_jkm:
@@ -462,6 +468,12 @@ def build_calculation_response(
 
     if result.discount_jkk_jkm:
         lines.append("\n*Catatan: diskon diterapkan hanya pada JKK dan JKM; JHT tidak didiskon.*")
+    elif sector_unknown and promo_active:
+        # L-21: Catatan promo saat sektor tidak disebut tapi promo sedang berlaku
+        lines.append(
+            "\n_Harga di atas belum memakai diskon. Promo 50% untuk JKK dan JKM berlaku sesuai sektor; "
+            "sebutkan sektor (transportasi atau non-transportasi) atau tanya \"ada diskon?\" untuk hitungan dengan promo._"
+        )
 
     return "\n".join(lines)
 
@@ -500,6 +512,8 @@ def promo_status(*, sector: Optional[str], on_date: Optional[date] = None) -> tu
         return "Sektor tidak dikenali untuk validasi promo.", False
 
     start, end = period
+    # Label manusiawi untuk tampilan: "non_transportasi" -> "non-transportasi"
+    sector_label = "non-transportasi" if sector == "non_transportasi" else sector
     if start <= current <= end:
-        return f"Promo aktif untuk sektor {sector} sampai {end.isoformat()}.", True
-    return f"Promo tidak aktif untuk sektor {sector} pada {current.isoformat()}.", False
+        return f"Promo aktif untuk sektor {sector_label} sampai {end.isoformat()}.", True
+    return f"Promo tidak aktif untuk sektor {sector_label} pada {current.isoformat()}.", False
