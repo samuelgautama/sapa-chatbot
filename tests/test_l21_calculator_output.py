@@ -14,16 +14,21 @@ class TestL21CalculatorOutputCleanup(unittest.TestCase):
     def test_a_jawaban_dua_opsi_judul_muncul_sekali(self):
         """Jawaban dua opsi memuat 'Simulasi Iuran BPU' tepat 1 kali dan 'Dasar penghasilan' tepat 1 kali"""
         from sapa.chatbot import build_calculation_response as bcr
+        from sapa.calculator import get_promo_unknown_sector_note
         two_programs = calculate_bpu_contribution(2_000_000, ("JKK", "JKM"), discount_jkk_jkm=False)
         three_programs = calculate_bpu_contribution(2_000_000, ("JKK", "JKM", "JHT"), discount_jkk_jkm=False)
+        
+        # L-21b: Catatan promo ditambahkan SEKALI di akhir, bukan per opsi
+        promo_note_text = get_promo_unknown_sector_note()
         
         response = (
             "## Simulasi Iuran BPU\n\n"
             f"Dasar penghasilan: **{two_programs.base_income}**\n\n"
             "**2 program — JKK + JKM**\n\n"
-            + bcr(two_programs, show_header=False, sector_unknown=True, promo_active=True)
+            + bcr(two_programs, show_header=False, include_promo_note=False)
             + "\n\n**3 program — JKK + JKM + JHT**\n\n"
-            + bcr(three_programs, show_header=False, sector_unknown=True, promo_active=True)
+            + bcr(three_programs, show_header=False, include_promo_note=False)
+            + promo_note_text
         )
         
         self.assertEqual(response.count("## Simulasi Iuran BPU"), 1,
@@ -32,6 +37,9 @@ class TestL21CalculatorOutputCleanup(unittest.TestCase):
             "Tidak boleh ada '### Simulasi Iuran BPU' di sub-opsi (show_header=False)")
         self.assertEqual(response.count("Dasar penghasilan:"), 1,
             "Label 'Dasar penghasilan' harus muncul tepat 1 kali")
+        # L-21b: Pastikan catatan promo muncul tepat 1 kali pada jawaban dua opsi
+        self.assertEqual(response.count("Harga di atas belum memakai diskon"), 1,
+            "Catatan promo harus muncul tepat 1 kali pada jawaban dua opsi")
     
     def test_b_jawaban_satu_opsi_tetap_memuat_judul(self):
         """Jawaban satu opsi tetap memuat judul 1 kali"""

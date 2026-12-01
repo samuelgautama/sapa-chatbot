@@ -437,6 +437,7 @@ def build_calculation_response(
     show_header: bool = True,
     sector_unknown: bool = False,
     promo_active: bool = False,
+    include_promo_note: bool = True,
 ) -> str:
     """Bangun jawaban numerik deterministik yang siap ditampilkan ke user."""
     lines = []
@@ -468,14 +469,22 @@ def build_calculation_response(
 
     if result.discount_jkk_jkm:
         lines.append("\n*Catatan: diskon diterapkan hanya pada JKK dan JKM; JHT tidak didiskon.*")
-    elif sector_unknown and promo_active:
-        # L-21: Catatan promo saat sektor tidak disebut tapi promo sedang berlaku
+    elif sector_unknown and promo_active and include_promo_note:
+        # L-21b: Catatan promo saat sektor tidak disebut tapi promo sedang berlaku
         lines.append(
             "\n_Harga di atas belum memakai diskon. Promo 50% untuk JKK dan JKM berlaku sesuai sektor; "
             "sebutkan sektor (transportasi atau non-transportasi) atau tanya \"ada diskon?\" untuk hitungan dengan promo._"
         )
 
     return "\n".join(lines)
+
+
+def get_promo_unknown_sector_note() -> str:
+    """Kembalikan teks catatan promo untuk sektor yang tidak diketahui."""
+    return (
+        "\n\n_Harga di atas belum memakai diskon. Promo 50% untuk JKK dan JKM berlaku sesuai sektor; "
+        "sebutkan sektor (transportasi atau non-transportasi) atau tanya \"ada diskon?\" untuk hitungan dengan promo._"
+    )
 
 
 def detect_sector(question: str) -> Optional[str]:

@@ -1356,18 +1356,25 @@ def _try_deterministic_calculation(
         three_programs = calculate_bpu_contribution(
             base_income, ("JKK", "JKM", "JHT"), discount_jkk_jkm=discount
         )
-        # L-21: Cek apakah promo aktif dan sektor tidak diketahui untuk catatan promo
+        # L-21b: Cek apakah promo aktif dan sektor tidak diketahui untuk catatan promo
         current_date = today_jakarta()
         promo_active = any(start <= current_date <= end for start, end in PROMO_PERIODS.values())
         sector_unknown = (context.sector is None) and not discount_requested
+        
+        # L-21b: Tambahkan catatan promo SEKALI di akhir, bukan per opsi
+        promo_note_text = ""
+        if sector_unknown and promo_active:
+            from sapa.calculator import get_promo_unknown_sector_note
+            promo_note_text = get_promo_unknown_sector_note()
         
         response = (
             "## Simulasi Iuran BPU\n\n"
             f"Dasar penghasilan: **{format_rupiah(two_programs.base_income)}**\n\n"
             "**2 program — JKK + JKM**\n\n"
-            + build_calculation_response(two_programs, show_header=False, sector_unknown=sector_unknown, promo_active=promo_active)
+            + build_calculation_response(two_programs, show_header=False, include_promo_note=False)
             + "\n\n**3 program — JKK + JKM + JHT**\n\n"
-            + build_calculation_response(three_programs, show_header=False, sector_unknown=sector_unknown, promo_active=promo_active)
+            + build_calculation_response(three_programs, show_header=False, include_promo_note=False)
+            + promo_note_text
             + discount_note
             + inherited_note
         )
