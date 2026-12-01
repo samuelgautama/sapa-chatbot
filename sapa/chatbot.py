@@ -1367,6 +1367,16 @@ def _try_deterministic_calculation(
             from sapa.calculator import get_promo_unknown_sector_note
             promo_note_text = get_promo_unknown_sector_note()
         
+        # L-23: Tambahkan catatan promo jika sektor diketahui, promo aktif, tapi diskon belum diminta
+        known_sector_promo_note = ""
+        if context.sector is not None and not discount:
+            # Cek apakah promo aktif untuk sektor ini
+            _, promo_eligible_for_sector = promo_status(sector=context.sector, on_date=current_date)
+            # Program untuk jawaban dua opsi selalu memuat JKK dan JKM (lihat calculate_bpu_contribution di atas)
+            if promo_eligible_for_sector:
+                from sapa.calculator import get_promo_known_sector_note
+                known_sector_promo_note = get_promo_known_sector_note(context.sector)
+        
         response = (
             "## Simulasi Iuran BPU\n\n"
             f"Dasar penghasilan: **{format_rupiah(two_programs.base_income)}**\n\n"
@@ -1375,6 +1385,7 @@ def _try_deterministic_calculation(
             + "\n\n**3 program — JKK + JKM + JHT**\n\n"
             + build_calculation_response(three_programs, show_header=False, include_promo_note=False)
             + promo_note_text
+            + known_sector_promo_note
             + discount_note
             + inherited_note
         )
@@ -1388,7 +1399,18 @@ def _try_deterministic_calculation(
     promo_active = any(start <= current_date <= end for start, end in PROMO_PERIODS.values())
     sector_unknown = (context.sector is None) and not discount_requested
     
-    return build_calculation_response(result, sector_unknown=sector_unknown, promo_active=promo_active) + discount_note + inherited_note
+    # L-23: Tambahkan catatan promo jika sektor diketahui, promo aktif, tapi diskon belum diminta
+    known_sector_promo_note = ""
+    if context.sector is not None and not discount:
+        # Cek apakah promo aktif untuk sektor ini
+        _, promo_eligible_for_sector = promo_status(sector=context.sector, on_date=current_date)
+        # Cek apakah program memuat JKK atau JKM (hanya keduanya yang bisa didiskon)
+        program_has_jkk_jkm = any(p in programs for p in ("JKK", "JKM"))
+        if promo_eligible_for_sector and program_has_jkk_jkm:
+            from sapa.calculator import get_promo_known_sector_note
+            known_sector_promo_note = get_promo_known_sector_note(context.sector)
+    
+    return build_calculation_response(result, sector_unknown=sector_unknown, promo_active=promo_active) + known_sector_promo_note + discount_note + inherited_note
 
 
 _PROMO_WORDS = ("promo", "diskon", "potongan", "50%")

@@ -487,6 +487,22 @@ def get_promo_unknown_sector_note() -> str:
     )
 
 
+def get_promo_known_sector_note(sector: str) -> str:
+    """Kembalikan teks catatan promo untuk sektor yang sudah diketahui.
+    
+    Args:
+        sector: "transportasi" atau "non_transportasi"
+    
+    Returns:
+        Catatan promo dengan label sektor manusiawi
+    """
+    sector_label = "non-transportasi" if sector == "non_transportasi" else sector
+    return (
+        f"\n\n_Harga di atas belum memakai diskon. Promo 50% untuk JKK dan JKM sedang berlaku untuk sektor {sector_label}; "
+        "tanya \"ada diskon?\" untuk hitungan dengan promo._"
+    )
+
+
 def detect_sector(question: str) -> Optional[str]:
     """Deteksi sektor yang disebut user untuk keperluan validasi promo."""
     text = question.lower()
