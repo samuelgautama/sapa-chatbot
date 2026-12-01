@@ -29,7 +29,7 @@ from dataclasses import dataclass
 from decimal import Decimal
 from typing import Any, Iterable, Optional
 
-from sapa.calculator import detect_sector, extract_base_income, extract_programs
+from sapa.calculator import detect_sector, extract_base_income, extract_programs, detect_ambiguous_nominal
 
 # Pola untuk mendeteksi "N program" dalam pesan (digunakan untuk filter inheritance program)
 _PROGRAM_COUNT = re.compile(r"\b(?:2|3|dua|tiga)\s*(?:program|jaminan)\b")
@@ -143,6 +143,11 @@ def _active_user_messages(
 
 
 def _income_slot(message: str):
+    # L-20b: Jangan ekstrak nominal dari pesan ambigu yang memerlukan klarifikasi
+    # Contoh: "Penghasilan 1 juta 500" (ambigu) tidak disimpan sebagai penghasilan di riwayat
+    if detect_ambiguous_nominal(message):
+        return None
+    
     # Tanpa cek minimum: nominal penghasilan di bawah minimum tetap menjadi "penghasilan terbaru"
     # agar tidak diam-diam digantikan angka lama; penolakannya dilakukan oleh pemanggil.
     return extract_base_income(message, enforce_minimum=False)
