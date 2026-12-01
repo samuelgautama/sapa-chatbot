@@ -34,6 +34,15 @@ from sapa.calculator import detect_sector, extract_base_income, extract_programs
 # Pola untuk mendeteksi "N program" dalam pesan (digunakan untuk filter inheritance program)
 _PROGRAM_COUNT = re.compile(r"\b(?:2|3|dua|tiga)\s*(?:program|jaminan)\b")
 
+# Regex kata kunci yang menandakan pesan BUKAN tentang kalkulasi iuran (tidak mewariskan programs)
+# Pesan dengan kata-kata ini tetap boleh menyumbang base_income dan sector, tapi tidak programs
+_NON_CALC_PROGRAM_EXCLUDE = re.compile(
+    r"\b(?:klaim|manfaat|dokumen|syarat|cara|cair|cairkan|saldo|santunan|beasiswa|pensiun|jkp|phk|resign|apa\s+itu)\b"
+    r"|\b(?:ambil|dapat)\s+(?:manfaat|jht|saldo|uang)"
+    r"|\bberapa\s+(?:jht|jkk|jkm|jkp|jp)\s+(?:yang|bisa|bisa\s+saya|saya|dapat)\b",
+    re.IGNORECASE
+)
+
 
 # Slot hanya diwarisi dari N pesan user terakhir. Tanpa batas, penghasilan calon peserta
 # pertama masih terpakai puluhan pesan kemudian untuk calon peserta lain.
@@ -167,16 +176,14 @@ def build_conversation_context(
         
         # Program hanya diwarisi dari pesan user yang MEMUAT salah satu:
         # "iuran", "hitung", "simulasi", atau pola "N program"
-        # Abaikan program dari pesan klaim/manfaat/dokumen/syarat/cara
+        # Abaikan program dari pesan klaim/manfaat/dokumen/syarat/cara/ambil/cair/dll
         if not programs:
             # Cek apakah pesan ini adalah permintaan kalkulasi
             msg_lower = message.lower()
             is_calc_message = any(w in msg_lower for w in ["iuran", "hitung", "simulasi"]) or _PROGRAM_COUNT.search(msg_lower)
             
-            # Abaikan program dari pesan klaim/manfaat/dokumen/syarat/cara
-            # Kata kunci non-kalkulasi: klaim, manfaat, syarat, dokumen, jkp, jp, pensiun, beasiswa
-            non_calc_keywords = ["klaim", "manfaat", "syarat", "dokumen", "jkp", "jp", "pensiun", "beasiswa", "phk", "resign", "santunan"]
-            is_non_calc_message = any(k in msg_lower for k in non_calc_keywords)
+            # Abaikan program dari pesan dengan kata kunci non-kalkulasi (L-20a)
+            is_non_calc_message = bool(_NON_CALC_PROGRAM_EXCLUDE.search(message))
             
             has_programs = extract_programs(message)
             if (is_calc_message or has_programs) and not is_non_calc_message:
