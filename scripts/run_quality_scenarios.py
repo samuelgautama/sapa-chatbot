@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-import sys, time, re, json
+import sys, time, re
 from pathlib import Path
 from datetime import date, datetime, timezone
 from unittest.mock import patch
