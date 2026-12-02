@@ -11,9 +11,9 @@ Menjalankan evaluasi:
 5. (Opsional) answer generation smoke test dengan LLM melalui --with-llm.
 
 Contoh:
-    python evaluate.py
-    python evaluate.py --dataset evaluation_dataset.json
-    python evaluate.py --with-llm
+    python -m scripts.evaluate
+    python -m scripts.evaluate --dataset evaluation_dataset.json
+    python -m scripts.evaluate --with-llm
 
 Catatan:
 - Retrieval evaluation membutuhkan vector_store yang sudah dibuat lewat ingest.py.
@@ -315,7 +315,7 @@ def main() -> int:
             is_fresh = check_index_fresh(warn_only=True)
             if not is_fresh:
                 print("\n⚠️  WARNING: Vector store mungkin sudah stale (dokumen source berubah).")
-                print("   Jalankan `python ingest.py` untuk rebuild index.\n")
+                print("   Jalankan `python -m scripts.ingest` untuk rebuild index.\n")
             
             retriever = load_retriever()
         except Exception as exc:
@@ -366,7 +366,7 @@ def main() -> int:
     if "environment_error" in results:
         print("\n❌ ENVIRONMENT ERROR:")
         print(f"   {results['environment_error']}")
-        print("   Jalankan `python ingest.py` terlebih dahulu untuk membuat vector_store.")
+        print("   Jalankan `python -m scripts.ingest` terlebih dahulu untuk membuat vector_store.")
         return 1
 
     if "llm_error" in results:

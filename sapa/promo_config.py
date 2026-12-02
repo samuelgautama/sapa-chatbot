@@ -4,9 +4,9 @@ promo_config.py
 SATU-SATUNYA sumber kebenaran periode promo diskon iuran BPU di kode.
 
 Saat promo diperpanjang/berakhir, ubah PROMO_PERIODS di sini, perbarui teks di data/, lalu
-jalankan `python ingest.py`. Cek konsistensinya dengan:
+jalankan `python -m scripts.ingest`. Cek konsistensinya dengan:
 
-    python promo_config.py --check
+    python -m sapa.promo_config --check
 
 Modul ini murni Python (tanpa LangChain) sehingga bisa diuji dan dipakai calculator.py
 maupun chatbot.py tanpa impor melingkar.
@@ -94,7 +94,7 @@ def maintenance_warnings(on_date: Optional[date] = None) -> list[str]:
         if item.state == "ended":
             warnings.append(
                 f"Promo sektor {label} SUDAH BERAKHIR pada {item.end.isoformat()}. Perbarui promo_config.py "
-                "dan teks promo di data/, lalu jalankan ingest.py agar jawaban tidak menyebut promo berlaku."
+                "dan teks promo di data/, lalu jalankan python -m scripts.ingest agar jawaban tidak menyebut promo berlaku."
             )
         elif item.state == "active" and item.days_left <= EXPIRY_WARNING_DAYS:
             warnings.append(

@@ -10,7 +10,7 @@ dokumen di folder data/. Cukup jalankan sekali saja setelah itu (tidak perlu
 dijalankan ulang setiap kali chatbot dipakai).
 
 CARA MENJALANKAN (dari terminal, di folder proyek ini):
-    python ingest.py
+    python -m scripts.ingest
 
 ALUR KERJA SCRIPT INI:
 1. Baca semua dokumen teks di folder data/
@@ -254,6 +254,6 @@ def main():
 
 
 if __name__ == "__main__":
-    # Blok ini hanya dijalankan kalau file ini dieksekusi langsung (python ingest.py),
+    # Blok ini hanya dijalankan kalau file ini dieksekusi langsung (python -m scripts.ingest),
     # bukan ketika file ini di-import sebagai modul oleh file lain.
     main()
