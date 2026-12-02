@@ -88,7 +88,6 @@ scripts/
   run_quality_scenarios.py  Skenario percakapan kualitas
 tests/                      Tes pytest (161 tes)
 evaluation/                 Dataset evaluasi
-docs/                       Catatan dan laporan audit kualitas (riwayat)
 ```
 
 ## Instalasi

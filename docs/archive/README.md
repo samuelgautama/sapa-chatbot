@@ -1,1 +1,0 @@
-Laporan audit kualitas dari putaran sebelumnya, disimpan sebagai riwayat. Angka dan nama file di dalamnya bisa sudah usang; rujukan terkini ada di README.md utama.
