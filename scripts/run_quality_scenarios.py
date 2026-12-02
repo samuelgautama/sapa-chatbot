@@ -60,7 +60,7 @@ def run_scenario(id, title, history, questions, mock_today=None):
 
 def main():
     phase = sys.argv[1] if len(sys.argv) > 1 else "before"
-    out = Path(f"docs/quality_review_{phase}.md")
+    out = Path(f"docs/archive/quality_review_{phase}.md")
     out.parent.mkdir(exist_ok=True)
     print(f"\n=== Quality Review {phase.upper()} ===\n")
     with out.open("w", encoding="utf-8") as f:
