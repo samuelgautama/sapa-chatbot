@@ -89,7 +89,6 @@ scripts/
 tests/                      Tes pytest (161 tes)
 evaluation/                 Dataset evaluasi
 docs/                       Catatan dan laporan audit kualitas (riwayat)
-experiments/archive/        Skrip eksperimen kalibrasi skor (arsip)
 ```
 
 ## Instalasi
