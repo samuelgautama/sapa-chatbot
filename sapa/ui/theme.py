@@ -78,16 +78,10 @@ _DARK_VARS = '''    --scheme: dark;
     --code-fg: #E8EBF2;
     --code-bg: rgba(255,255,255,.09);
 
-    /* Latar halaman: gradient statis + vinyet (tanpa aurora) */
-    --app-bg:
-        radial-gradient(900px 600px at 12% 0%, rgba(99,102,241,.16), transparent 70%),
-        radial-gradient(800px 560px at 92% 0%, rgba(56,189,248,.09), transparent 70%),
-        radial-gradient(1200px 1000px at 50% 100%, rgba(30,20,55,.55), transparent 62%),
-        linear-gradient(180deg, #0C0E16 0%, #08090D 55%, #050508 100%);
-    --vignette:
-        radial-gradient(120% 90% at 50% 38%, transparent 55%, rgba(0,0,0,.42) 100%),
-        repeating-linear-gradient(0deg, rgba(255,255,255,.015) 0px, transparent 1px, transparent 3px);
-    --vignette-blend: soft-light;
+    /* Latar halaman: warna solid (tanpa aurora, tanpa gradient, tanpa vinyet) */
+    --app-bg: #08090D;
+    --vignette: none;
+    --vignette-blend: normal;
     --wm-dark: block;
     --wm-light: none;
 
@@ -164,12 +158,8 @@ _LIGHT_VARS = '''    --scheme: light;
     --code-fg: #1F2430;
     --code-bg: rgba(15,23,42,.07);
 
-    /* Latar halaman: gradient statis pastel */
-    --app-bg:
-        radial-gradient(900px 600px at 12% 0%, rgba(99,102,241,.10), transparent 70%),
-        radial-gradient(800px 560px at 92% 0%, rgba(56,189,248,.10), transparent 70%),
-        radial-gradient(1200px 1000px at 50% 100%, rgba(165,180,252,.24), transparent 62%),
-        linear-gradient(180deg, #FBFBFE 0%, #F5F6FA 55%, #EDEFF5 100%);
+    /* Latar halaman: warna solid (tanpa gradient, tanpa vinyet) */
+    --app-bg: #F5F6FA;
     /* Tanpa vinyet di Light: tepi abu-abu + garis grain tipis terlihat kotor/bergaris di atas putih */
     --vignette: none;
     --vignette-blend: normal;
@@ -364,13 +354,11 @@ html, body {
     isolation: isolate;
 }
 /* Lapisan "aurora" (blur 90px + animasi tanpa henti) DIHAPUS demi performa render;
-   warna latar kini hanya gradient statis di --app-bg. */
-/* Vinyet halus + grain tipis supaya tepi layar sedikit meredup dan latar tidak
-   terasa "flat" — di belakang seluruh konten (z-index -1). */
+   warna latar kini hanya warna solid di --app-bg. */
+/* Vinyet dan grain DIHAPUS — overlay ::after tidak diperlukan lagi. */
 .stApp::after {
     content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
-    background: var(--vignette);
-    mix-blend-mode: var(--vignette-blend);
+    display: none;
 }
 @keyframes sapa-app-in { from { opacity: 0 } to { opacity: 1 } }
 @keyframes sapa-fade-up {
@@ -1386,8 +1374,6 @@ __CONFIRM_ROW__ { gap: 0 !important; }
 .st-key-rate_limit [data-testid="stAlert"] > div,
 .st-key-rate_limit [data-testid="stAlert"] [data-baseweb="notification"] {
     background: var(--alert-bg) !important;
-    backdrop-filter: blur(16px) saturate(150%) !important;
-    -webkit-backdrop-filter: blur(16px) saturate(150%) !important;
     border: 1px solid var(--alert-border) !important;
     border-radius: 14px !important;
     box-shadow: var(--sh-alert) !important;
