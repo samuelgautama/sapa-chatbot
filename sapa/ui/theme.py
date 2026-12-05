@@ -898,10 +898,10 @@ __PILLS_ROW__ {
 .st-key-qa_toggle button [data-testid="stIconMaterial"], .st-key-links_toggle button [data-testid="stIconMaterial"] {
     color: var(--accent) !important; font-size: 17px !important;
     display: inline-block !important;
-    transition: transform .3s var(--ease), color .2s var(--ease);
+    transition: color .2s var(--ease);
 }
 /* Popup terbuka: tombol yang bersangkutan diberi aksen + sudut kiri-bawah "menyatu" dengan
-   sudut kiri-bawah panel di atasnya. Petir berputar halus; ikon tautan miring berlawanan arah. */
+   sudut kiri-bawah panel di atasnya. Ikon hanya berubah warna tanpa rotasi. */
 html.sapa-qa-open .st-key-qa_toggle button,
 html.sapa-links-open .st-key-links_toggle button {
     background: var(--toggle-open-bg) !important;
@@ -909,10 +909,10 @@ html.sapa-links-open .st-key-links_toggle button {
     border-bottom-left-radius: 7px !important;
 }
 html.sapa-qa-open .st-key-qa_toggle button [data-testid="stIconMaterial"] {
-    transform: rotate(18deg); color: var(--toggle-open-icon) !important;
+    color: var(--toggle-open-icon) !important;
 }
 html.sapa-links-open .st-key-links_toggle button [data-testid="stIconMaterial"] {
-    transform: rotate(-14deg) scale(1.06); color: var(--toggle-open-icon) !important;
+    color: var(--toggle-open-icon) !important;
 }
 /* Mobile: celah antar tombol sedikit dirapatkan. Layar sangat sempit (< 340px): label dibuat
    tak terlihat (tetap terbaca pembaca layar) supaya kedua tombol tetap muat sebaris. */
