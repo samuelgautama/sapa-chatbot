@@ -992,7 +992,7 @@ __PILLS_ROW__ {
     color: var(--text) !important; white-space: nowrap !important;
 }
 .st-key-qa_toggle button [data-testid="stIconMaterial"], .st-key-links_toggle button [data-testid="stIconMaterial"] {
-    color: #ffffff !important; font-size: 17px !important;
+    color: var(--text-2) !important; font-size: 17px !important;
     display: inline-block !important;
     transition: color .2s var(--ease);
 }
