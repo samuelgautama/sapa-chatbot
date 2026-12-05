@@ -542,45 +542,141 @@ __TB_ROW__ {
 /* ---------- Tombol tema (matahari/bulan) ----------
    Dua tombol dirender app.py (-> terang / -> gelap); CSS menampilkan yang relevan dengan
    tema EFEKTIF, termasuk saat tema = "system", yang tidak bisa diketahui server.
-   Gaya mengikuti ikon "Bantuan cepat": ikon Material, aksen, 17px. */
+/* ================================================================
+   TOMBOL TEMA (TOGGLE PILL)
+   ================================================================
+   Desain: pil geser minimalis dengan knob putih dan ikon kecil di sisi seberang.
+   Tema TERANG (.sapa-theme-light): tombol -> gelap (knob kiri, ikon bulan kanan)
+   Tema GELAP (.sapa-theme-dark): tombol -> terang (knob kanan, ikon matahari kiri) */
 __THEME_VIS__
 .st-key-theme_to_light, .st-key-theme_to_dark,
 .st-key-theme_to_light [data-testid="stButton"], .st-key-theme_to_dark [data-testid="stButton"] {
     width: auto !important; margin: 0 !important;
 }
 .st-key-theme_to_light button, .st-key-theme_to_dark button {
-    width: 34px !important; height: 34px !important; min-height: 34px !important; min-width: 34px !important;
+    width: 52px !important; height: 28px !important; min-height: 28px !important; min-width: 52px !important;
     box-sizing: border-box !important; padding: 0 !important; border-radius: 999px !important;
-    display: inline-flex !important; align-items: center !important; justify-content: center !important;
+    display: inline-flex !important; align-items: center !important; justify-content: flex-start !important;
     position: relative !important; gap: 0 !important;
-    border: 1px solid var(--line) !important;
-    background: var(--fill-m) !important;
-    color: var(--accent) !important;
-    box-shadow: var(--inset) !important;
-    transition: background .2s var(--ease), border-color .2s var(--ease), transform .2s var(--ease);
+    box-shadow: none !important;
+    transition: background .15s ease, border-color .15s ease, opacity .15s ease !important;
+    cursor: pointer !important;
 }
-.st-key-theme_to_light button:hover, .st-key-theme_to_dark button:hover {
-    background: var(--surface-hover) !important; border-color: var(--line-2) !important;
-}
-.st-key-theme_to_light button:active, .st-key-theme_to_dark button:active { transform: scale(.94); }
-/* Ikon digambar sendiri (SVG via CSS mask), bukan font Material. SVG ber-viewBox simetris
-   (bbox tepat di 12,12). Warna mengikuti currentColor (= aksen).
-   Posisinya ABSOLUT (inset:0 + margin:auto), BUKAN anak flex: <button> Streamlit masih
-   memuat wadah label (<div stMarkdownContainer>, labelnya disembunyikan) dan punya `gap`
-   antar anak; sebagai anak flex, ikon jadi bergeser setengah gap (~4px) ke kiri dari
-   tengah. Dengan posisi absolut, ikon tepat di tengah tombol apa pun isi/gap-nya. */
-.st-key-theme_to_light button::before, .st-key-theme_to_dark button::before {
-    content: ""; display: block; position: absolute; inset: 0; margin: auto;
-    width: 18px; height: 18px; background-color: currentColor;
-    -webkit-mask: var(--theme-ico) center / 18px 18px no-repeat;
-            mask: var(--theme-ico) center / 18px 18px no-repeat;
+/* Warna trek solid kontras: gelap di tema terang, netral di tema gelap */
+.st-key-theme_to_dark button {
+    background: #2b2d31 !important;
+    border: 1px solid rgba(255, 255, 255, 0.08) !important;
 }
 .st-key-theme_to_light button {
-    --theme-ico: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='4'/%3E%3Cpath d='M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41'/%3E%3C/svg%3E");
+    background: #3a3d44 !important;
+    border: 1px solid rgba(255, 255, 255, 0.15) !important;
+}
+
+/* Hover & Active: perubahan opacity/warna halus tanpa scale/rotate */
+.st-key-theme_to_light button:hover, .st-key-theme_to_dark button:hover {
+    opacity: .85 !important;
+}
+.st-key-theme_to_light button:active, .st-key-theme_to_dark button:active {
+    transform: none !important;
+    opacity: .75 !important;
+}
+.st-key-theme_to_light button:focus-visible, .st-key-theme_to_dark button:focus-visible {
+    outline: 2px solid var(--accent) !important; outline-offset: 2px !important;
+}
+
+/* Knob (lingkaran putih 22px) digambar dengan ::before */
+.st-key-theme_to_light button::before, .st-key-theme_to_dark button::before {
+    content: "" !important; display: block !important; position: absolute !important;
+    width: 22px !important; height: 22px !important; border-radius: 50% !important;
+    background: #ffffff !important;
+    top: 2px !important; transform: none !important; transition: none !important;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.2) !important;
+}
+/* theme_to_light (tampil di mode GELAP): knob di KANAN */
+.st-key-theme_to_light button::before {
+    right: 2px !important; left: auto !important;
+}
+/* theme_to_dark (tampil di mode TERANG): knob di KIRI */
+.st-key-theme_to_dark button::before {
+    left: 2px !important; right: auto !important;
+}
+
+/* Ikon kecil (12px) digambar dengan ::after di sisi seberang knob */
+.st-key-theme_to_light button::after, .st-key-theme_to_dark button::after {
+    content: "" !important; display: block !important; position: absolute !important;
+    width: 12px !important; height: 12px !important;
+    background-color: #ffffff !important;
+    -webkit-mask: var(--theme-ico-small) center / 12px 12px no-repeat !important;
+            mask: var(--theme-ico-small) center / 12px 12px no-repeat !important;
+    top: 50% !important; margin-top: -6px !important; transform: none !important;
+    opacity: .9 !important;
+}
+/* theme_to_light (tampil di mode GELAP): ikon matahari kecil di KIRI */
+.st-key-theme_to_light button::after {
+    left: 7px !important; right: auto !important;
+}
+/* theme_to_dark (tampil di mode TERANG): ikon bulan kecil di KANAN */
+.st-key-theme_to_dark button::after {
+    right: 7px !important; left: auto !important;
+}
+
+/* Variabel SVG ikon */
+.st-key-theme_to_light button {
+    --theme-ico-small: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='4'/%3E%3Cpath d='M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41'/%3E%3C/svg%3E");
+}
+.st-key-theme_to_dark button {
+    --theme-ico-small: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-0.5 0.5 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z'/%3E%3C/svg%3E");
+}
+.st-key-theme_to_light button:hover, .st-key-theme_to_dark button:hover {
+    opacity: .85 !important;
+}
+.st-key-theme_to_light button:active, .st-key-theme_to_dark button:active { 
+    opacity: .7 !important;
+}
+.st-key-theme_to_light button:focus-visible, .st-key-theme_to_dark button:focus-visible {
+    outline: 2px solid var(--accent) !important; outline-offset: 2px !important;
+}
+/* Toggle pill: knob (lingkaran putih) dan ikon (matahari/bulan kecil) digambar dengan ::before dan ::after.
+   Knob adalah lingkaran putih 22px yang diposisikan di kiri atau kanan trek pil.
+   Ikon adalah SVG mask kecil (12px) di sisi seberang knob, berwarna putih/terang untuk kontras dengan trek gelap. */
+.st-key-theme_to_light button::before, .st-key-theme_to_dark button::before {
+    content: ""; display: block; position: absolute;
+    width: 22px; height: 22px; border-radius: 50%;
+    background: #ffffff !important;
+    top: 2px; transition: none;
+}
+/* theme_to_light tampil di tema GELAP (aksi: ganti ke terang): knob di KANAN */
+.st-key-theme_to_light button::before {
+    right: 3px; left: auto;
+}
+/* theme_to_dark tampil di tema TERANG (aksi: ganti ke gelap): knob di KIRI */
+.st-key-theme_to_dark button::before {
+    left: 3px; right: auto;
+}
+/* Ikon (::after): SVG mask kecil di sisi seberang knob */
+.st-key-theme_to_light button::after, .st-key-theme_to_dark button::after {
+    content: ""; display: block; position: absolute;
+    width: 12px; height: 12px;
+    background-color: rgba(255, 255, 255, 0.9);
+    -webkit-mask: var(--theme-ico-small) center / 12px 12px no-repeat;
+            mask: var(--theme-ico-small) center / 12px 12px no-repeat;
+    top: 50%; transform: translateY(-50%);
+}
+/* theme_to_light (tema GELAP): ikon matahari KECIL di KIRI */
+.st-key-theme_to_light button::after {
+    left: 6px; right: auto;
+}
+/* theme_to_dark (tema TERANG): ikon bulan KECIL di KANAN */
+.st-key-theme_to_dark button::after {
+    right: 6px; left: auto;
+}
+/* Variabel SVG ikon: gunakan ikon yang sama tetapi lebih kecil */
+.st-key-theme_to_light button {
+    --theme-ico-small: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='4'/%3E%3Cpath d='M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41'/%3E%3C/svg%3E");
 }
 .st-key-theme_to_dark button {
     /* bulan sabit: massa visualnya condong ke kiri-bawah, jadi digeser 0.5px ke kanan-atas (koreksi optik) */
-    --theme-ico: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-0.5 0.5 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z'/%3E%3C/svg%3E");
+    --theme-ico-small: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-0.5 0.5 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z'/%3E%3C/svg%3E");
 }
 /* Label tetap ada untuk pembaca layar, tapi tidak terlihat (tombol hanya ikon) */
 .st-key-theme_to_light button p, .st-key-theme_to_dark button p {
