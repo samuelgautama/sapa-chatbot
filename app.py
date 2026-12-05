@@ -715,7 +715,7 @@ if not is_empty:
             )
         with col_ok:
             st.button(
-                "Ya, mulai baru",
+                "Ya",
                 key="confirm_ok",
                 type="primary",
                 use_container_width=True,

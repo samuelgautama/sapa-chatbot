@@ -992,7 +992,7 @@ __PILLS_ROW__ {
     color: var(--text) !important; white-space: nowrap !important;
 }
 .st-key-qa_toggle button [data-testid="stIconMaterial"], .st-key-links_toggle button [data-testid="stIconMaterial"] {
-    color: var(--accent) !important; font-size: 17px !important;
+    color: #ffffff !important; font-size: 17px !important;
     display: inline-block !important;
     transition: color .2s var(--ease);
 }
@@ -1340,7 +1340,7 @@ html[data-theme="light"] .sapa-confirm-icon {
     text-align: left; color: var(--text-2); font-size: 13.5px; line-height: 1.55;
     margin: 0 0 18px;
 }
-/* Dua tombol berdampingan: batal (ghost) & konfirmasi (terisi, aksen indigo) */
+/* Dua tombol berdampingan: batal (ghost) & konfirmasi (terisi) */
 .st-key-confirm_dialog [data-testid="stHorizontalBlock"] { gap: 10px !important; }
 .st-key-confirm_dialog [data-testid="stColumn"] { padding: 0 !important; min-width: 0 !important; }
 .st-key-confirm_dialog [data-testid="stButton"] { width: 100% !important; margin: 0 !important; }
@@ -1376,6 +1376,86 @@ html[data-theme="light"] .sapa-confirm-icon {
 }
 html[data-theme="light"] .st-key-confirm_dialog [data-testid="stBaseButton-primary"]:hover {
     background: #0F0F0F !important; border-color: #1A1A1A !important;
+}
+
+/* Tema terang: tombol konfirmasi "Ya" latar #171717, teks PUTIH (kontras tinggi) */
+html[data-theme="light"] .st-key-confirm_dialog [data-testid="stBaseButton-primary"],
+:root:has(.sapa-theme-light) .st-key-confirm_dialog [data-testid="stBaseButton-primary"],
+.stApp:has(.sapa-theme-light) .st-key-confirm_dialog [data-testid="stBaseButton-primary"] {
+    background: #171717 !important;
+    border-color: #2A2A2A !important;
+    color: #FFFFFF !important;
+}
+html[data-theme="light"] .st-key-confirm_dialog [data-testid="stBaseButton-primary"]:hover,
+:root:has(.sapa-theme-light) .st-key-confirm_dialog [data-testid="stBaseButton-primary"]:hover,
+.stApp:has(.sapa-theme-light) .st-key-confirm_dialog [data-testid="stBaseButton-primary"]:hover {
+    background: #2A2A2A !important; border-color: #3A3A3A !important;
+}
+html[data-theme="light"] .st-key-confirm_dialog [data-testid="stBaseButton-primary"] [data-testid="stMarkdownContainer"],
+html[data-theme="light"] .st-key-confirm_dialog [data-testid="stBaseButton-primary"] p,
+:root:has(.sapa-theme-light) .st-key-confirm_dialog [data-testid="stBaseButton-primary"] [data-testid="stMarkdownContainer"],
+:root:has(.sapa-theme-light) .st-key-confirm_dialog [data-testid="stBaseButton-primary"] p,
+.stApp:has(.sapa-theme-light) .st-key-confirm_dialog [data-testid="stBaseButton-primary"] [data-testid="stMarkdownContainer"],
+.stApp:has(.sapa-theme-light) .st-key-confirm_dialog [data-testid="stBaseButton-primary"] p {
+    color: #FFFFFF !important;
+}
+@media (prefers-color-scheme: light) {
+    :root:not(:has(.sapa-theme-dark)):not(:has(.sapa-theme-light)) .st-key-confirm_dialog [data-testid="stBaseButton-primary"],
+    .stApp:not(:has(.sapa-theme-dark)):not(:has(.sapa-theme-light)) .st-key-confirm_dialog [data-testid="stBaseButton-primary"] {
+        background: #171717 !important;
+        border-color: #2A2A2A !important;
+        color: #FFFFFF !important;
+    }
+    :root:not(:has(.sapa-theme-dark)):not(:has(.sapa-theme-light)) .st-key-confirm_dialog [data-testid="stBaseButton-primary"]:hover,
+    .stApp:not(:has(.sapa-theme-dark)):not(:has(.sapa-theme-light)) .st-key-confirm_dialog [data-testid="stBaseButton-primary"]:hover {
+        background: #2A2A2A !important; border-color: #3A3A3A !important;
+    }
+    :root:not(:has(.sapa-theme-dark)):not(:has(.sapa-theme-light)) .st-key-confirm_dialog [data-testid="stBaseButton-primary"] [data-testid="stMarkdownContainer"],
+    :root:not(:has(.sapa-theme-dark)):not(:has(.sapa-theme-light)) .st-key-confirm_dialog [data-testid="stBaseButton-primary"] p,
+    .stApp:not(:has(.sapa-theme-dark)):not(:has(.sapa-theme-light)) .st-key-confirm_dialog [data-testid="stBaseButton-primary"] [data-testid="stMarkdownContainer"],
+    .stApp:not(:has(.sapa-theme-dark)):not(:has(.sapa-theme-light)) .st-key-confirm_dialog [data-testid="stBaseButton-primary"] p {
+        color: #FFFFFF !important;
+    }
+}
+
+/* Tema gelap: tombol konfirmasi "Ya" latar #F5F5F5, teks gelap */
+html[data-theme="dark"] .st-key-confirm_dialog [data-testid="stBaseButton-primary"],
+:root:has(.sapa-theme-dark) .st-key-confirm_dialog [data-testid="stBaseButton-primary"],
+.stApp:has(.sapa-theme-dark) .st-key-confirm_dialog [data-testid="stBaseButton-primary"] {
+    background: #F5F5F5 !important;
+    border-color: #E0E0E0 !important;
+    color: #171717 !important;
+}
+html[data-theme="dark"] .st-key-confirm_dialog [data-testid="stBaseButton-primary"]:hover,
+:root:has(.sapa-theme-dark) .st-key-confirm_dialog [data-testid="stBaseButton-primary"]:hover,
+.stApp:has(.sapa-theme-dark) .st-key-confirm_dialog [data-testid="stBaseButton-primary"]:hover {
+    background: #FFFFFF !important; border-color: #F0F0F0 !important;
+}
+html[data-theme="dark"] .st-key-confirm_dialog [data-testid="stBaseButton-primary"] [data-testid="stMarkdownContainer"],
+html[data-theme="dark"] .st-key-confirm_dialog [data-testid="stBaseButton-primary"] p,
+:root:has(.sapa-theme-dark) .st-key-confirm_dialog [data-testid="stBaseButton-primary"] [data-testid="stMarkdownContainer"],
+:root:has(.sapa-theme-dark) .st-key-confirm_dialog [data-testid="stBaseButton-primary"] p,
+.stApp:has(.sapa-theme-dark) .st-key-confirm_dialog [data-testid="stBaseButton-primary"] [data-testid="stMarkdownContainer"],
+.stApp:has(.sapa-theme-dark) .st-key-confirm_dialog [data-testid="stBaseButton-primary"] p {
+    color: #171717 !important;
+}
+@media (prefers-color-scheme: dark) {
+    :root:not(:has(.sapa-theme-dark)):not(:has(.sapa-theme-light)) .st-key-confirm_dialog [data-testid="stBaseButton-primary"],
+    .stApp:not(:has(.sapa-theme-dark)):not(:has(.sapa-theme-light)) .st-key-confirm_dialog [data-testid="stBaseButton-primary"] {
+        background: #F5F5F5 !important;
+        border-color: #E0E0E0 !important;
+        color: #171717 !important;
+    }
+    :root:not(:has(.sapa-theme-dark)):not(:has(.sapa-theme-light)) .st-key-confirm_dialog [data-testid="stBaseButton-primary"]:hover,
+    .stApp:not(:has(.sapa-theme-dark)):not(:has(.sapa-theme-light)) .st-key-confirm_dialog [data-testid="stBaseButton-primary"]:hover {
+        background: #FFFFFF !important; border-color: #F0F0F0 !important;
+    }
+    :root:not(:has(.sapa-theme-dark)):not(:has(.sapa-theme-light)) .st-key-confirm_dialog [data-testid="stBaseButton-primary"] [data-testid="stMarkdownContainer"],
+    :root:not(:has(.sapa-theme-dark)):not(:has(.sapa-theme-light)) .st-key-confirm_dialog [data-testid="stBaseButton-primary"] p,
+    .stApp:not(:has(.sapa-theme-dark)):not(:has(.sapa-theme-light)) .st-key-confirm_dialog [data-testid="stBaseButton-primary"] [data-testid="stMarkdownContainer"],
+    .stApp:not(:has(.sapa-theme-dark)):not(:has(.sapa-theme-light)) .st-key-confirm_dialog [data-testid="stBaseButton-primary"] p {
+        color: #171717 !important;
+    }
 }
 
 @media (max-width: 480px) {
