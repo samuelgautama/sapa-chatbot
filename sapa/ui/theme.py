@@ -2099,6 +2099,20 @@ html.sapa-kb-open [data-testid="stBottomBlockContainer"] {
         scroll-behavior: auto !important;
     }
 }
+
+/* Transisi pergantian tema: warna berpindah halus tanpa efek lain */
+html.sapa-theming,
+html.sapa-theming *,
+html.sapa-theming *::before,
+html.sapa-theming *::after {
+    transition: background-color .25s ease, color .25s ease, border-color .25s ease, fill .25s ease, stroke .25s ease !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html.sapa-theming * {
+        transition: none !important;
+    }
+}
 </style>'''
 
 
@@ -2412,6 +2426,9 @@ _LAYOUT_JS = r'''
     var themeBtn = t.closest('.st-key-theme_to_light button, .st-key-theme_to_dark button');
     if (themeBtn) {
       if (q('.sapa-generating')) { swallow(e); nudge(themeBtn); return; }
+      // Pasang kelas sapa-theming untuk transisi warna halus
+      root.classList.add('sapa-theming');
+      setTimeout(function() { root.classList.remove('sapa-theming'); }, 700);
       closePopups();
       return;
     }
