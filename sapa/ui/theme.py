@@ -89,28 +89,28 @@ _DARK_VARS = '''    --scheme: dark;
     --inset: inset 0 1px 0 rgba(255,255,255,.06);
     --sh-toggle-hover: var(--inset), 0 4px 14px rgba(0,0,0,.20);
     --sh-pop: 0 24px 60px rgba(0,0,0,.5), 0 2px 10px rgba(0,0,0,.3), 0 -1px 0 rgba(165,180,252,.10) inset, var(--inset);
-    --sh-modal: 0 30px 70px rgba(0,0,0,.55), 0 4px 16px rgba(0,0,0,.35), 0 -1px 0 rgba(165,180,252,.10) inset, var(--inset);
+    --sh-modal: 0 8px 24px rgba(0,0,0,.35), var(--inset);
     --sh-input: 0 3px 12px rgba(0,0,0,.22), var(--inset);
     --sh-input-hover: 0 5px 18px rgba(0,0,0,.26), var(--inset);
     --sh-input-focus: 0 0 0 3px rgba(165,180,252,.13), 0 4px 20px rgba(0,0,0,.30), var(--inset);
     --sh-send: 0 2px 8px rgba(0,0,0,.26), inset 0 1px 0 rgba(255,255,255,.9);
     --sh-bubble: 0 2px 10px rgba(0,0,0,.15);
     --sh-alert: 0 10px 30px rgba(0,0,0,.40), var(--inset);
-    --sh-primary: 0 6px 18px rgba(99,102,241,.28);
+    --sh-primary: 0 4px 12px rgba(0,0,0,.30);
 
     /* Popup bantuan cepat, dialog, backdrop */
     --toggle-bg: rgba(30,32,40,.72);
-    --toggle-open-bg: rgba(165,180,252,.16);
-    --toggle-open-border: rgba(165,180,252,.5);
-    --toggle-open-icon: #FFFFFF;
+    --toggle-open-bg: rgba(100,105,110,.20);
+    --toggle-open-border: rgba(100,105,110,.45);
+    --toggle-open-icon: #E0E0E0;
     --pop-bg: rgba(24,26,34,.97);
     --pop-solid: #181A22;   /* sama dengan --pop-bg tetapi 100% opak (panel yang tidak boleh tembus pandang) */
-    --modal-bg: rgba(24,26,34,.98);
+    --modal-bg: #171717;
     --scrim-pop: rgba(4,5,9,.58);
     --scrim-modal: rgba(4,5,9,.68);
-    --primary-bg: linear-gradient(180deg, #B7C2FD 0%, #97A6F7 100%);
-    --primary-fg: #12131A;
-    --primary-border: rgba(165,180,252,.55);
+    --primary-bg: #2F2F2F;
+    --primary-fg: #FFFFFF;
+    --primary-border: #3A3A3A;
 
     /* Kolom input & tombol kirim */
     --input-bg: #1C1E24;
@@ -172,29 +172,29 @@ _LIGHT_VARS = '''    --scheme: light;
     --inset: inset 0 1px 0 rgba(15,23,42,.04);
     --sh-toggle-hover: var(--inset), 0 4px 14px rgba(15,23,42,.12);
     --sh-pop: 0 20px 48px rgba(15,23,42,.18), 0 2px 8px rgba(15,23,42,.10), var(--inset);
-    --sh-modal: 0 28px 64px rgba(15,23,42,.22), 0 4px 14px rgba(15,23,42,.12), var(--inset);
+    --sh-modal: 0 6px 18px rgba(0,0,0,.12), var(--inset);
     --sh-input: 0 2px 10px rgba(15,23,42,.07), var(--inset);
     --sh-input-hover: 0 4px 16px rgba(15,23,42,.10), var(--inset);
     --sh-input-focus: 0 0 0 3px rgba(79,70,229,.14), 0 4px 18px rgba(15,23,42,.10), var(--inset);
     --sh-send: 0 2px 8px rgba(15,23,42,.25), inset 0 1px 0 rgba(255,255,255,.18);
     --sh-bubble: 0 1px 4px rgba(15,23,42,.06);
     --sh-alert: 0 8px 24px rgba(15,23,42,.12), var(--inset);
-    --sh-primary: 0 6px 18px rgba(79,70,229,.30);
+    --sh-primary: 0 2px 8px rgba(0,0,0,.15);
 
     /* Popup bantuan cepat, dialog, backdrop */
     --toggle-bg: rgba(255,255,255,.88);
-    --toggle-open-bg: rgba(79,70,229,.10);
-    --toggle-open-border: rgba(79,70,229,.45);
-    --toggle-open-icon: #4F46E5;
+    --toggle-open-bg: rgba(100,105,110,.12);
+    --toggle-open-border: rgba(100,105,110,.35);
+    --toggle-open-icon: #3B4250;
     --pop-bg: rgba(255,255,255,.99);
     --pop-solid: #FFFFFF;
     --modal-bg: #FFFFFF;
     /* kabut putih (bukan abu): menyatu mulus dengan fade bg di belakang kolom input */
     --scrim-pop: rgba(245,246,250,.78);
     --scrim-modal: rgba(15,23,42,.42);
-    --primary-bg: linear-gradient(180deg, #6366F1 0%, #4F46E5 100%);
+    --primary-bg: #171717;
     --primary-fg: #FFFFFF;
-    --primary-border: rgba(79,70,229,.60);
+    --primary-border: #2A2A2A;
 
     /* Kolom input & tombol kirim (tombol kirim jadi gelap di atas input putih) */
     --input-bg: #FFFFFF;
@@ -1314,7 +1314,7 @@ html.sapa-kb-open .stApp { --pills-zone: 0px; }
     box-sizing: border-box !important; margin: 0 !important; padding: 22px 22px 18px !important;
     background: var(--modal-bg) !important;
     border: 1px solid var(--line-2) !important;
-    border-radius: 20px !important;
+    border-radius: 14px !important;
     box-shadow: var(--sh-modal) !important;
     transform-origin: center center;
     animation: sapa-modal-in .22s var(--ease) both;
@@ -1323,8 +1323,14 @@ __CONFIRM_ROW__ { gap: 0 !important; }
 .sapa-confirm-icon {
     width: 44px; height: 44px; margin: 0 auto 14px; border-radius: 999px;
     display: flex; align-items: center; justify-content: center;
-    background: rgba(var(--accent-rgb), .14); color: var(--accent);
     animation: sapa-modal-icon-in .4s var(--ease) .05s both;
+}
+html[data-theme="dark"] .sapa-confirm-icon,
+html:not([data-theme="light"]) .sapa-confirm-icon {
+    background: rgba(255,255,255,.06); color: var(--text-2);
+}
+html[data-theme="light"] .sapa-confirm-icon {
+    background: rgba(0,0,0,.05); color: var(--text-2);
 }
 .sapa-confirm-title {
     text-align: center; color: var(--text); font-size: 16px; font-weight: 700;
@@ -1340,11 +1346,11 @@ __CONFIRM_ROW__ { gap: 0 !important; }
 .st-key-confirm_dialog [data-testid="stButton"] { width: 100% !important; margin: 0 !important; }
 .st-key-confirm_dialog button {
     width: 100% !important; height: 42px !important; min-height: 42px !important;
-    border-radius: 11px !important; padding: 0 12px !important;
+    border-radius: 8px !important; padding: 0 12px !important;
     display: inline-flex !important; align-items: center !important; justify-content: center !important;
     font-size: 13.5px !important; font-weight: 650 !important;
     transition: background .2s var(--ease), border-color .2s var(--ease),
-                color .2s var(--ease), transform .2s var(--ease), filter .2s var(--ease);
+                color .2s var(--ease), transform .2s var(--ease);
 }
 .st-key-confirm_dialog button [data-testid="stMarkdownContainer"] {
     display: flex !important; align-items: center !important; justify-content: center !important;
@@ -1365,7 +1371,12 @@ __CONFIRM_ROW__ { gap: 0 !important; }
     background: var(--primary-bg) !important;
     color: var(--primary-fg) !important; box-shadow: var(--sh-primary) !important;
 }
-.st-key-confirm_dialog [data-testid="stBaseButton-primary"]:hover { filter: brightness(1.06); }
+.st-key-confirm_dialog [data-testid="stBaseButton-primary"]:hover {
+    background: #3F3F3F !important; border-color: #4A4A4A !important;
+}
+html[data-theme="light"] .st-key-confirm_dialog [data-testid="stBaseButton-primary"]:hover {
+    background: #0F0F0F !important; border-color: #1A1A1A !important;
+}
 
 @media (max-width: 480px) {
     .st-key-confirm_dialog { width: calc(100vw - 32px) !important; padding: 20px 18px 16px !important; }
