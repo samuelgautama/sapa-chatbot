@@ -187,14 +187,12 @@ def render_theme_toggle() -> None:
     st.button(
         "Ganti ke mode terang",
         key="theme_to_light",
-        help="Ganti ke mode terang",
         on_click=set_theme,
         args=("light",),
     )
     st.button(
         "Ganti ke mode gelap",
         key="theme_to_dark",
-        help="Ganti ke mode gelap",
         on_click=set_theme,
         args=("dark",),
     )
