@@ -1677,13 +1677,13 @@ html:not(.sapa-confirm-open) .st-key-confirm_dialog { display: none !important; 
     box-shadow: var(--inset);
     overflow: hidden; isolation: isolate;          /* isolation: clip radius rapi di Safari */
     margin-top: 10px !important; padding: 0 !important;
-    width: fit-content !important; max-width: 100% !important;
-    display: inline-block !important;
-    transition: border-color .2s var(--ease), background-color .2s var(--ease);
+    width: 100% !important;
+    display: block !important;
+    transition: border-color .15s var(--ease), background-color .15s var(--ease);
 }
 [data-testid="stExpander"]:hover { border-color: var(--line-2) !important; }
 [data-testid="stExpander"]:has(details[open]),
-[data-testid="stExpander"][open] { width: 100% !important; display: block !important; }
+[data-testid="stExpander"][open] { /* width dan display sudah 100%/block di atas, tidak perlu diulang */ }
 
 [data-testid="stExpander"] details,
 [data-testid="stExpander"] > details {
@@ -1712,7 +1712,7 @@ html:not(.sapa-confirm-open) .st-key-confirm_dialog { display: none !important; 
 [data-testid="stExpander"] summary [data-testid="stIconMaterial"] {
     color: var(--text-3) !important; flex: none;
     width: 14px !important; height: 14px !important; font-size: 16px !important;
-    transition: transform .25s var(--ease);
+    transition: transform .15s var(--ease);
 }
 [data-testid="stExpander"]:has(details[open]) summary svg,
 [data-testid="stExpander"][open] summary svg { transform: rotate(90deg); }
